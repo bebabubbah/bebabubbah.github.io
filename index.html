@@ -408,6 +408,7 @@ footer a{text-decoration:none}
       <div class="contact rv">
       <div class="cbox"><span>email</span><b>s4sheba2004@gmail.com</b><button type="button" data-copy="s4sheba2004@gmail.com">copy email</button></div>
       <div class="cbox"><span>phone</span><b>050 720 0499</b><button type="button" data-copy="0507200499">copy number</button></div>
+      <div class="cbox"><span>github</span><b>github.com/bebabubbah</b><a class="btn ghost" style="min-height:40px;padding:0 14px;font:13px var(--mono)" href="https://github.com/bebabubbah" target="_blank" rel="noopener">open profile ↗</a></div>
       <div class="cbox"><span>location</span><b>Abu Dhabi, United Arab Emirates</b><button type="button" data-pal>open command menu</button></div>
       </div></div>
       <div class="win rv">
@@ -450,7 +451,7 @@ const PROJECTS = [
       "Our team qualified for the final and pitched SAWNN live."
     ],
     stack: ["AI detection", "Citizen + police apps", "Railway"],
-    link: "https://swann-production.up.railway.app", linkLabel: "Open live app"
+    link: "https://swann-production.up.railway.app", linkLabel: "Open live app", code: "https://github.com/bebabubbah/sawnn"
   },
   {
     id: "qyuot", title: "QYUOT", sub: "quotation system", year: "2026", status: "In development", glyph: "flow",
@@ -502,7 +503,7 @@ const PROJECTS = [
       "Designed and simulated in Tinkercad, then implemented on breadboards."
     ],
     stack: ["Digital logic", "74HC series ICs", "Tinkercad"],
-    link: "", linkLabel: ""
+    link: "", linkLabel: "", code: "https://github.com/bebabubbah/emergency-response-priority-system"
   },
   {
     id: "cooling", title: "Audio-Activated Cooling", sub: "analog electronics", year: "2026", status: "Academic project", glyph: "wave",
@@ -515,7 +516,7 @@ const PROJECTS = [
       "No microcontroller, op-amp or 555 timer anywhere in the design."
     ],
     stack: ["BJT", "MOSFET", "Tinkercad", "Falstad"],
-    link: "", linkLabel: ""
+    link: "", linkLabel: "", code: "https://github.com/bebabubbah/audio-activated-cooling-system"
   }
   /* , { id:"next", title:"New project", sub:"", year:"2027", status:"Live", glyph:"neural",
          tags:["AI"], summary:"One-line summary.", details:["Detail one.","Detail two."],
@@ -770,7 +771,7 @@ let depT = [];
 function openProject(id) {
   const p = PROJECTS.find(x => x.id === id); if (!p) return;
   depT.forEach(clearTimeout); depT = [];
-  $("#dlgIn").innerHTML = "<button class=\"x\" type=\"button\" aria-label=\"Close\" data-close>×</button><pre class=\"deploy\" id=\"dep\"></pre><div class=\"det\" id=\"det\"><span class=\"path\">~/projects/" + esc(p.id) + " · " + esc(p.year) + "</span><h3 id=\"dlgT\">" + esc(p.title) + (p.sub ? " <span style=\"color:var(--mute);font-weight:400;font-size:.55em\">" + esc(p.sub) + "</span>" : "") + "</h3><p style=\"color:var(--mute);margin:0\">" + esc(p.summary) + "</p><ul>" + p.details.map(d => "<li>" + esc(d) + "</li>").join("") + "</ul><div class=\"chips\" style=\"margin-bottom:24px\">" + p.stack.map(s => "<span class=\"chip\">" + esc(s) + "</span>").join("") + pill(p) + "</div>" + (p.link ? "<a class=\"btn\" href=\"" + esc(p.link) + "\" target=\"_blank\" rel=\"noopener\">" + esc(p.linkLabel || "View project") + " ↗</a><span class=\"mono\" style=\"font-size:12px;color:var(--mute);display:block;margin-top:10px;overflow-wrap:anywhere\">" + esc(p.link.replace(/^https?:\/\//, "")) + "</span>" : "") + "</div>";
+  $("#dlgIn").innerHTML = "<button class=\"x\" type=\"button\" aria-label=\"Close\" data-close>×</button><pre class=\"deploy\" id=\"dep\"></pre><div class=\"det\" id=\"det\"><span class=\"path\">~/projects/" + esc(p.id) + " · " + esc(p.year) + "</span><h3 id=\"dlgT\">" + esc(p.title) + (p.sub ? " <span style=\"color:var(--mute);font-weight:400;font-size:.55em\">" + esc(p.sub) + "</span>" : "") + "</h3><p style=\"color:var(--mute);margin:0\">" + esc(p.summary) + "</p><ul>" + p.details.map(d => "<li>" + esc(d) + "</li>").join("") + "</ul><div class=\"chips\" style=\"margin-bottom:24px\">" + p.stack.map(s => "<span class=\"chip\">" + esc(s) + "</span>").join("") + pill(p) + "</div>" + (p.link ? "<a class=\"btn\" href=\"" + esc(p.link) + "\" target=\"_blank\" rel=\"noopener\">" + esc(p.linkLabel || "View project") + " ↗</a><span class=\"mono\" style=\"font-size:12px;color:var(--mute);display:block;margin-top:10px;overflow-wrap:anywhere\">" + esc(p.link.replace(/^https?:\/\//, "")) + "</span>" : "") + (p.code ? "<a class=\"btn" + (p.link ? " ghost" : "") + "\" style=\"margin-top:14px\" href=\"" + esc(p.code) + "\" target=\"_blank\" rel=\"noopener\">View code on GitHub ↗</a>" : "") + "</div>";
   try { $("#dlg").showModal(); } catch (e) { $("#dlg").setAttribute("open", ""); }
   const lines = ["$ deploy " + p.id, "→ pulling build… ", "→ running checks… ", "→ " + (p.status === "Live" ? "live ✓" : "preview ready ✓")], dep = $("#dep");
   if (RM) { dep.textContent = lines.join("\n"); $("#det").classList.add("in"); return; }
@@ -804,7 +805,7 @@ const CMDS = {
   skills: () => SKILLS.forEach(s => say(s.g + ": " + s.items.join(", "))),
   experience: () => EXPERIENCE.forEach(x => say(x.h + "  " + x.t + " @ " + x.at)),
   education: () => say("BSc Computer Engineering — AI concentration · Abu Dhabi University"),
-  contact: () => say("email  s4sheba2004@gmail.com\nphone  050 720 0499\nbased  Abu Dhabi, UAE", "a"),
+  contact: () => say("email   s4sheba2004@gmail.com\nphone   050 720 0499\ngithub  github.com/bebabubbah\nbased   Abu Dhabi, UAE", "a"),
   xray: () => { const m = P.mode === "ascii" ? "photo" : "ascii"; $$(".seg button").find(b => b.dataset.mode === m).click(); say("portrait render → " + m, "s"); goSec("hero"); },
   goto: a => { if (document.getElementById(a || "") && a !== "hud") { say("→ " + a, "s"); goSec(a); } else say("usage: goto about | network | projects | experience | contact", "m"); },
   clear: () => { out.innerHTML = ""; },
@@ -833,6 +834,7 @@ const ACTIONS = [
   ...PROJECTS.map(p => ({l: "Deploy " + p.title, h: "project", r: () => openProject(p.id)})),
   ...PROJECTS.filter(p => p.link).map(p => ({l: "Open " + p.title + " live site", h: "link", r: () => { const a = document.createElement("a"); a.href = p.link; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }})),
   {l: "Copy email address", h: "contact", r: () => copy("s4sheba2004@gmail.com")},
+  {l: "Open GitHub profile", h: "link", r: () => { const a = document.createElement("a"); a.href = "https://github.com/bebabubbah"; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }},
   {l: "Flip portrait: ascii ↔ photo", h: "fun", r: () => { CMDS.xray(); }},
   {l: "Run the neural network", h: "fun", r: () => { goSec("network"); setTimeout(runAll, 500); }},
   {l: "Write Sheba a message", h: "contact", r: () => { goSec("contact"); setTimeout(() => $("#cf").focus({preventScroll: true}), 600); }},
