@@ -561,7 +561,7 @@ new MutationObserver(refreshCol).observe(document.documentElement, {attributes: 
 /* ---------- boot ---------- */
 const bootLines = ["[sheba.os] initializing runtime…", "loading weights: ai.ckpt · design.ckpt · curiosity.ckpt <span class=ok>✓</span>", "mounting projects: " + PROJECTS.map(p => p.id).join(", ") + " <span class=ok>✓</span>", "rendering portrait from glyphs <span class=ok>✓</span>", "<b>ready.</b>"];
 let booted = false;
-const finishBoot = () => { if (booted) return; booted = true; $("#boot").classList.add("done"); startHero(); try { sessionStorage.setItem("booted", "1") } catch (e) {} };
+const finishBoot = () => { if (booted) return; booted = true; $("#boot").classList.add("done"); setTimeout(startHero, 0); try { sessionStorage.setItem("booted", "1") } catch (e) {} };
 let seen = false; try { seen = sessionStorage.getItem("booted") === "1" } catch (e) {}
 if (seen || RM) finishBoot();
 else {
